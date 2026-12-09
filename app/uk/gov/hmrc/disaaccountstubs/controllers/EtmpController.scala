@@ -75,13 +75,27 @@ class EtmpController @Inject() (
       }
     }
 
+  private def clientName(zref: String): String = zref match {
+    case "Z0101" => "First ISA Manager Ltd"
+    case "Z0102" => "Second ISA Manager Ltd"
+    case "Z0103" => "Third ISA Manager Ltd"
+    case _       => "Test Isa Manager Ltd"
+  }
+
+  private def clientTradingName(zref: String): String = zref match {
+    case "Z0101" => "First ISA Manager"
+    case "Z0102" => "Second ISA Manager"
+    case "Z0103" => "Third ISA Manager"
+    case _       => "Test Trading Name"
+  }
+
   private def registrationDetails(zref: String): RegistrationDetails =
     RegistrationDetails(
       groupId = UUID.randomUUID().toString,
       businessVerification = Some(
         BusinessVerification(
           ctUtr = Some("1234567890"),
-          companyName = Some("Test Isa Manager Ltd"),
+          companyName = Some(clientName(zref)),
           companyNumber = Some("12345678"),
           businessPartnerId = Some("XA0001234567890")
         )
@@ -89,7 +103,7 @@ class EtmpController @Inject() (
       organisationDetails = Some(
         OrganisationDetails(
           zRefNumber = Some(zref),
-          tradingName = Some("Test Trading Name"),
+          tradingName = Some(clientTradingName(zref)),
           fcaNumber = Some("123456"),
           correspondenceAddress = Some(
             CorrespondenceAddress(
