@@ -130,6 +130,17 @@ The response is driven by the `zref` path parameter.
 The `Z0500`, `Z0501` and `Z0502` fixtures are used by disa-account's Agent Services manual tests.
 
 
+### Agent client search fixtures
+
+Create an Agent session in the Auth login stub with an active `HMRC-AS-AGENT` enrolment. Give the session delegated `HMRC-DISA-ORG` enrolments with identifier `ZREF` and rule `disa-auth` for `Z0101` and `Z0102`.
+
+| Z-reference | Result |
+| ----------- | ------ |
+| `Z0101` | First ISA Manager Ltd. Search and confirm this client. |
+| `Z0102` | Second ISA Manager Ltd. Switch to this client and verify the portal name and reference. |
+| `Z0103` | Registration exists, but leave delegation unset. The no-authorisation page shows the trading name Third ISA Manager. |
+| `Z0404` | ETMP returns 404. The not-enrolled page shows generic copy. |
+
 ### License
 
 This code is open source software licensed under the [Apache 2.0 License]("http://www.apache.org/licenses/LICENSE-2.0.html").
